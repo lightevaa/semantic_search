@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Semantic Search</title>
+</head>
+<body>
+    <h1>Semantic Search Web App</h1>
+    <form method="post">
+        <input type="text" name="query" placeholder="Enter your query" style="width:300px;">
+        <button type="submit">Search</button>
+    </form>
+
+    {% if results %}
+        <h2>Top Results for "{{ query }}"</h2>
+        <ul>
+        {% for r in results %}
+            <li>{{ r.sentence }} (Score: {{ r.score }})</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>
